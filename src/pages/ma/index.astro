@@ -1,0 +1,200 @@
+---
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Portfolio from '../../components/Portfolio.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import { LANGUAGES, TRANSLATIONS } from '../../config/translations';
+const lang = 'ma';
+const t = TRANSLATIONS[lang];
+const { dir } = LANGUAGES[lang];
+---
+
+<Base title="حياة بلانز — مخططات الديور · خريبكة" lang={lang} dir={dir}
+  description="رسامة مشاريع فخريبكة. مخططات ديور، رخص البناء، توسعات. عرض سعر مجاني في 24 ساعة.">
+  <Header lang={lang} />
+
+  <!-- ═══ HERO DARIJA RTL ═══ -->
+  <section id="hero" class="hero-section" dir="rtl">
+    <div class="container-custom hero-inner">
+      <div class="hero-grid rtl">
+
+        <div class="hero-text-wrapper animate-fade-up" style="text-align:right;">
+          <p class="section-eyebrow" style="color:var(--gold); margin-bottom:18px;
+                    justify-content:flex-end; font-family:'Cairo',sans-serif;">
+            {t.hero.badge} 🇲🇦
+          </p>
+          <h1 style="font-family:'Amiri',serif; font-size:clamp(36px,7vw,68px);
+                     font-weight:700; color:white; line-height:1.2; margin-bottom:22px;">
+            {t.hero.title}<br>
+            <em class="text-gold" style="font-style:italic;">{t.hero.titleAccent}</em>
+          </h1>
+          <p style="font-size:clamp(15px,2vw,17px); color:rgba(255,255,255,0.65);
+                    line-height:2; margin-bottom:36px; font-family:'Cairo',sans-serif;">
+            {t.hero.subtitle}
+          </p>
+          <div class="btn-group" style="flex-direction:row-reverse;">
+            <a href="#contact" class="btn-primary">
+              <i class="fa fa-paper-plane" style="font-size:12px;"></i>
+              {t.hero.cta}
+            </a>
+            <a href="#portfolio" class="btn-outline">
+              <i class="fa fa-images" style="font-size:12px;"></i>
+              {t.hero.ctaSecondary}
+            </a>
+          </div>
+          <div class="hero-stats rtl">
+            {[
+              { v: '12+', t: 12, s: '+', l: t.hero.years },
+              { v: '300+', t: 300, s: '+', l: t.hero.projects },
+              { v: '98%', t: 98, s: '%', l: t.hero.satisfaction },
+            ].map(st => (
+              <div style="text-align:right;">
+                <div class="hero-stat-num counter-num" data-target={st.t} data-suffix={st.s}
+                     style="font-family:'Cormorant Garamond',serif;">
+                  {st.v}
+                </div>
+                <div class="hero-stat-label" style="font-family:'Cairo',sans-serif;">{st.l}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="hero-img-wrapper animate-fade-up delay-2">
+          <div class="hero-img-frame">
+            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=780&q=88"
+                 alt="مخططات ديور احترافية"
+                 style="width:100%; height:clamp(260px,40vw,520px); object-fit:cover;" />
+          </div>
+          <div class="hero-badge animate-float" style="top:-16px; right:-16px; padding:12px 16px;">
+            <div style="display:flex; align-items:center; gap:8px; flex-direction:row-reverse;">
+              <span style="font-size:24px;">🇲🇦</span>
+              <div style="text-align:right;">
+                <div style="font-size:13px; font-weight:700; color:var(--text);
+                            font-family:'Cairo',sans-serif;">خريبكة</div>
+                <div style="font-size:10px; color:var(--text-soft);
+                            font-family:'Cairo',sans-serif;">المغرب</div>
+              </div>
+            </div>
+          </div>
+          <div class="hero-badge animate-float delay-3"
+               style="bottom:-20px; left:-16px; text-align:center; padding:14px 20px;">
+            <div style="font-family:'Cormorant Garamond',serif; font-size:32px; font-weight:700;
+                        background:linear-gradient(135deg,var(--navy),var(--blue));
+                        -webkit-background-clip:text; -webkit-text-fill-color:transparent; line-height:1;">
+              12+
+            </div>
+            <div style="font-size:10px; color:var(--text-soft); font-family:'Cairo',sans-serif;
+                        margin-top:2px;">{t.hero.years}</div>
+          </div>
+          <div class="hero-corner" style="bottom:16px; left:16px; border-left:2px solid rgba(201,168,76,0.4);
+               border-bottom:2px solid rgba(201,168,76,0.4); border-radius:0 0 0 8px;"></div>
+          <div class="hero-corner" style="top:16px; right:16px; border-right:2px solid rgba(201,168,76,0.4);
+               border-top:2px solid rgba(201,168,76,0.4); border-radius:0 8px 0 0;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="section-padding" style="background:var(--cream);" dir="rtl">
+    <div class="container-custom">
+      <div class="section-header reveal" style="text-align:center;">
+        <p class="section-eyebrow" style="justify-content:center; font-family:'Cairo',sans-serif;">
+          {t.services.title}
+        </p>
+        <h2 class="section-title">{t.services.title}</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle" style="font-family:'Cairo',sans-serif;">{t.services.subtitle}</p>
+      </div>
+      <div class="services-grid" style="direction:rtl;">
+        {t.services.items.map((svc, i) => (
+          <div class={`service-card reveal delay-${(i % 3) + 1}`} style="text-align:right;">
+            <span style="display:block; font-family:'Cormorant Garamond',serif; font-size:44px;
+                  font-weight:300; color:rgba(201,168,76,0.15); line-height:1; margin-bottom:-6px;">
+              0{i + 1}
+            </span>
+            <div class="service-icon" style="margin-right:0; margin-left:auto;">
+              <i class={`fa ${svc.icon}`}></i>
+            </div>
+            <h3 style="font-family:'Amiri',serif; font-size:21px; font-weight:700;
+                       color:var(--text); margin-bottom:10px; line-height:1.3;">{svc.title}</h3>
+            <p style="font-size:14px; color:var(--text-mid); line-height:2;
+                      font-family:'Cairo',sans-serif;">{svc.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Portfolio lang={lang} />
+
+  <!-- PROCESS -->
+  <section id="process" class="section-padding" style="background:var(--stone);" dir="rtl">
+    <div class="container-custom">
+      <div class="section-header reveal" style="text-align:center;">
+        <p class="section-eyebrow" style="justify-content:center; font-family:'Cairo',sans-serif;">
+          {t.process.title}
+        </p>
+        <h2 class="section-title">{t.process.title}</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle" style="font-family:'Cairo',sans-serif;">{t.process.subtitle}</p>
+      </div>
+      <div class="process-steps reveal" style="direction:rtl;">
+        {t.process.steps.map((step, i) => (
+          <div class="process-step" style="text-align:center; position:relative;">
+            <div class="step-number" style="margin:0 auto 16px;">
+              <i class={`fa ${step.icon}`}></i>
+            </div>
+            <p style="font-size:11px; font-weight:700; color:var(--gold); margin-bottom:8px;
+                      font-family:'Cairo',sans-serif;">الخطوة {i + 1}</p>
+            <h3 style="font-family:'Amiri',serif; font-size:18px; font-weight:700;
+                       color:var(--text); margin-bottom:8px;">{step.title}</h3>
+            <p style="font-size:13px; color:var(--text-mid); line-height:1.85;
+                      max-width:160px; margin:0 auto; font-family:'Cairo',sans-serif;">{step.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials" class="section-padding bg-navy" dir="rtl">
+    <div class="container-custom">
+      <div class="section-header reveal" style="text-align:center;">
+        <p class="section-eyebrow" style="color:var(--gold); justify-content:center;
+                  font-family:'Cairo',sans-serif;">{t.testimonials.title}</p>
+        <h2 class="section-title" style="color:white;">{t.testimonials.title}</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle" style="color:rgba(255,255,255,0.55);
+                  font-family:'Cairo',sans-serif;">{t.testimonials.subtitle}</p>
+      </div>
+      <div class="testimonial-track" style="direction:rtl;">
+        {t.testimonials.items.map((item, i) => (
+          <div class={`testimonial-card reveal delay-${i + 1}`} style="text-align:right;">
+            <div class="stars" style="text-align:right;">{'★'.repeat(item.rating)}</div>
+            <p style="font-size:15px; color:rgba(255,255,255,0.72); line-height:2;
+                      margin-bottom:24px; font-family:'Cairo',sans-serif;">
+              «&nbsp;{item.text}&nbsp;»
+            </p>
+            <div style="display:flex; align-items:center; gap:12px; flex-direction:row-reverse;">
+              <img src={`https://images.unsplash.com/${item.img}?w=80&h=80&fit=crop&q=80`}
+                   alt={item.name}
+                   style="width:44px; height:44px; border-radius:50%; object-fit:cover;
+                          border:2px solid rgba(201,168,76,0.35); flex-shrink:0;" />
+              <div style="text-align:right;">
+                <div style="font-weight:700; color:white; font-size:14px;
+                            font-family:'Amiri',serif;">{item.name}</div>
+                <div style="font-size:12px; color:rgba(255,255,255,0.45); margin-top:2px;
+                            font-family:'Cairo',sans-serif;">{item.role}</div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ContactForm lang={lang} />
+  <Footer lang={lang} />
+</Base>

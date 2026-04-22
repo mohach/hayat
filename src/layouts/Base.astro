@@ -1,0 +1,146 @@
+---
+import '../styles/global.css';
+
+export interface Props {
+  title: string;
+  description?: string;
+  lang: string;
+  dir: 'ltr' | 'rtl';
+}
+
+const { title, description = 'Hayat Technician - Architecture & Design d\'Intérieur Premium', lang, dir } = Astro.props;
+---
+
+<!doctype html>
+<html lang={lang} dir={dir}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <slot />
+    <script>
+      // Scroll reveal
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+      // Header scroll effect
+      const header = document.querySelector('.header') as HTMLElement;
+      window.addEventListener('scroll', () => {
+        header?.classList.toggle('scrolled', window.scrollY > 60);
+      }, { passive: true });
+
+      // Mobile menu
+      const hamburger = document.getElementById('hamburger');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const closeMenu  = document.getElementById('close-menu');
+
+      hamburger?.addEventListener('click', () => {
+        mobileMenu?.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      });
+
+      const closeMobileMenu = () => {
+        mobileMenu?.classList.remove('open');
+        document.body.style.overflow = '';
+      };
+
+      closeMenu?.addEventListener('click', closeMobileMenu);
+      mobileMenu?.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMobileMenu));
+
+      // Animated counters
+      const counterObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target as HTMLElement;
+          const target = parseInt(el.getAttribute('data-target') || '0');
+          const suffix = el.getAttribute('data-suffix') || '';
+          let current = 0;
+          const step = target / 55;
+          const timer = setInterval(() => {
+            current = Math.min(current + step, target);
+            el.textContent = Math.round(current) + suffix;
+            if (current >= target) clearInterval(timer);
+          }, 22);
+          counterObserver.unobserve(el);
+        });
+      }, { threshold: 0.6 });
+      document.querySelectorAll('.counter-num').forEach(el => counterObserver.observe(el));
+
+      // Portfolio filter
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const filter = btn.getAttribute('data-filter');
+          document.querySelectorAll('.portfolio-card').forEach(card => {
+            const show = filter === 'all' || card.getAttribute('data-cat') === filter;
+            (card as HTMLElement).style.display = show ? '' : 'none';
+            card.classList.toggle('hidden', !show);
+          });
+        });
+      });
+
+      // Portfolio modal
+      const modal     = document.getElementById('portfolio-modal');
+      const modalImg  = document.getElementById('modal-img') as HTMLImageElement;
+      const modalTitle = document.getElementById('modal-title');
+      const modalDesc  = document.getElementById('modal-desc');
+      const modalClose = document.getElementById('modal-close');
+
+      document.querySelectorAll('.portfolio-card').forEach(card => {
+        card.addEventListener('click', () => {
+          if (modalImg)   modalImg.src = `https://images.unsplash.com/${card.getAttribute('data-img')}?w=800&q=80`;
+          if (modalTitle) modalTitle.textContent = card.getAttribute('data-title') || '';
+          if (modalDesc)  modalDesc.textContent  = card.getAttribute('data-desc')  || '';
+          modal?.classList.add('open');
+          document.body.style.overflow = 'hidden';
+        });
+      });
+
+      const closeModal = () => { modal?.classList.remove('open'); document.body.style.overflow = ''; };
+      modalClose?.addEventListener('click', closeModal);
+      modal?.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+
+      // Contact form validation
+      const form = document.getElementById('contact-form') as HTMLFormElement;
+      form?.addEventListener('submit', e => {
+        e.preventDefault();
+        let valid = true;
+        const nameInput    = document.getElementById('f-name')    as HTMLInputElement;
+        const emailInput   = document.getElementById('f-email')   as HTMLInputElement;
+        const messageInput = document.getElementById('f-message') as HTMLTextAreaElement;
+        const nameError    = document.getElementById('err-name');
+        const emailError   = document.getElementById('err-email');
+        const messageError = document.getElementById('err-message');
+        const successMsg   = document.getElementById('success-msg');
+
+        [nameError, emailError, messageError].forEach(el => el?.classList.remove('visible'));
+
+        if (!nameInput?.value.trim())  { nameError?.classList.add('visible');    valid = false; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput?.value || '')) { emailError?.classList.add('visible');  valid = false; }
+        if (!messageInput?.value.trim()) { messageError?.classList.add('visible'); valid = false; }
+
+        if (valid) {
+          successMsg?.classList.add('visible');
+          form.reset();
+          setTimeout(() => successMsg?.classList.remove('visible'), 6000);
+        }
+      });
+    </script>
+  </body>
+</html>

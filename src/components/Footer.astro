@@ -1,0 +1,190 @@
+---
+import { LANGUAGES, TRANSLATIONS, type Lang } from '../config/translations';
+export interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = TRANSLATIONS[lang];
+const { dir } = LANGUAGES[lang];
+const isRTL = dir === 'rtl';
+const af = isRTL ? "font-family:'Cairo',sans-serif;" : '';
+const afd = isRTL ? "font-family:'Amiri',serif;" : "font-family:'Cormorant Garamond',serif;";
+---
+
+<footer class="footer" dir={dir}>
+  <div class="container-custom">
+    <div class={`footer-grid ${isRTL ? 'rtl-grid' : ''}`}>
+
+      <!-- Brand -->
+      <div>
+        <a href={`/${lang}/`} class={`footer-logo ${isRTL ? 'rtl' : ''}`}>
+          <img src="/logo-mark.svg" alt="" width="42" height="42" style="border-radius:9px; flex-shrink:0;" />
+          <div style={isRTL ? 'text-align:right;' : ''}>
+            <div style={`font-size:18px; font-weight:700; color:white; ${afd}`}>
+              {isRTL ? 'حياة بلانز' : 'Hayat Plans'}
+            </div>
+            <div style={`font-size:10px; color:rgba(255,255,255,0.35); margin-top:2px;
+                         letter-spacing:${isRTL?'0':'0.07em'};
+                         text-transform:${isRTL?'none':'uppercase'}; ${af}`}>
+              {isRTL ? 'خريبكة • المغرب' : 'Khouribga · Maroc'}
+            </div>
+          </div>
+        </a>
+        <p style={`color:rgba(255,255,255,0.5); line-height:1.8; font-size:14px;
+                   max-width:280px; margin-top:16px; ${af}
+                   ${isRTL ? 'text-align:right;' : ''}`}>
+          {t.footer.tagline}
+        </p>
+        <!-- Social -->
+        <div class={`footer-socials ${isRTL ? 'rtl' : ''}`}>
+          {[{i:'fa-instagram'},{i:'fa-facebook'},{i:'fa-linkedin'},{i:'fa-whatsapp'}].map(s => (
+            <a href="#" class="social-btn">
+              <i class={`fab ${s.i}`}></i>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <!-- Nav links -->
+      <div>
+        <h4 class="footer-col-title" style={af}>
+          {isRTL ? 'روابط سريعة' : 'Navigation'}
+        </h4>
+        <ul style="list-style:none; display:flex; flex-direction:column; gap:10px;">
+          {[
+            {href:'#services',     label:t.nav.services},
+            {href:'#portfolio',    label:t.nav.portfolio},
+            {href:'#process',      label:t.nav.process},
+            {href:'#testimonials', label:t.nav.testimonials},
+            {href:'#contact',      label:t.nav.contact},
+          ].map(link => (
+            <li>
+              <a href={link.href} class="footer-link" style={af}>{link.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <h4 class="footer-col-title" style={af}>
+          {isRTL ? 'تواصل' : 'Contact'}
+        </h4>
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          {[
+            {icon:'fa-map-marker-alt', value:t.contact.address,    href:null, ltr:false},
+            {icon:'fa-phone',          value:t.contact.phone_num,  href:`tel:${t.contact.phone_num}`, ltr:true},
+            {icon:'fa-envelope',       value:t.contact.email_addr, href:`mailto:${t.contact.email_addr}`, ltr:true},
+          ].map(item => (
+            <div class={`footer-contact-row ${isRTL ? 'rtl' : ''}`}>
+              <i class={`fa ${item.icon}`} style="color:var(--gold); font-size:13px; flex-shrink:0;"></i>
+              {item.href
+                ? <a href={item.href} dir={item.ltr?'ltr':dir}
+                     class="footer-contact-link" style={af}>{item.value}</a>
+                : <span class="footer-contact-val" style={af}>{item.value}</span>
+              }
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class={`footer-bottom ${isRTL ? 'rtl' : ''}`}>
+      <p style={`color:rgba(255,255,255,0.3); font-size:12px; ${af}`}>{t.footer.rights}</p>
+      <div style="display:flex; gap:16px; flex-wrap:wrap;">
+        {t.footer.links.map(link => (
+          <a href="#" class="footer-legal-link" style={af}>{link}</a>
+        ))}
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    text-decoration: none;
+  }
+  .footer-logo.rtl { flex-direction: row-reverse; }
+
+  .footer-socials {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .footer-socials.rtl { flex-direction: row-reverse; }
+
+  .social-btn {
+    width: 36px; height: 36px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.5);
+    font-size: 14px;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .social-btn:hover {
+    background: rgba(201,168,76,0.18);
+    color: #e8c97a;
+    border-color: rgba(201,168,76,0.3);
+  }
+
+  .footer-col-title {
+    color: white;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  [dir="rtl"] .footer-col-title { letter-spacing: 0; text-transform: none; }
+
+  .footer-link {
+    color: rgba(255,255,255,0.48);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s;
+  }
+  .footer-link:hover { color: rgba(255,255,255,0.9); }
+
+  .footer-contact-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .footer-contact-row.rtl { flex-direction: row-reverse; }
+
+  .footer-contact-link, .footer-contact-val {
+    color: rgba(255,255,255,0.5);
+    font-size: 13px;
+    text-decoration: none;
+    transition: color 0.2s;
+    word-break: break-all;
+  }
+  .footer-contact-link:hover { color: white; }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .footer-bottom.rtl { flex-direction: row-reverse; }
+
+  .footer-legal-link {
+    color: rgba(255,255,255,0.28);
+    font-size: 12px;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-legal-link:hover { color: rgba(255,255,255,0.65); }
+
+  /* RTL grid direction */
+  .rtl-grid { direction: rtl; }
+</style>

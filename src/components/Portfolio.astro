@@ -1,0 +1,140 @@
+---
+import { LANGUAGES, TRANSLATIONS, type Lang } from '../config/translations';
+
+export interface Props { lang: Lang; }
+
+const { lang } = Astro.props;
+const t = TRANSLATIONS[lang];
+const { dir } = LANGUAGES[lang];
+const isRTL = dir === 'rtl';
+const filterCats = ['all', 'residential', 'villa', 'extension'];
+---
+
+<section id="portfolio" class="section-padding" style="background:var(--white);" dir={dir}>
+  <div class="container-custom">
+
+    <div class="section-header reveal" style="text-align:center;">
+      <p class="section-eyebrow" style={`justify-content:center; color:var(--gold); ${isRTL ? 'font-family:Cairo,sans-serif;' : ''}`}>
+        {t.portfolio.title}
+      </p>
+      <h2 class="section-title">{t.portfolio.title}</h2>
+      <div class="section-divider"></div>
+      <p class="section-subtitle">{t.portfolio.subtitle}</p>
+    </div>
+
+    <!-- Filter buttons -->
+    <div class="portfolio-filter reveal">
+      {t.portfolio.filters.map((label, i) => (
+        <button
+          class={`filter-btn ${i === 0 ? 'active' : ''}`}
+          data-filter={filterCats[i]}
+          style={isRTL ? "font-family:'Cairo',sans-serif; letter-spacing:0; text-transform:none;" : ''}
+        >
+          {label}
+        </button>
+      ))}
+    </div>
+
+    <!-- Project grid -->
+    <div class="portfolio-grid">
+      {t.portfolio.projects.map((project, i) => (
+        <div
+          class={`portfolio-card reveal delay-${(i % 3) + 1}`}
+          data-cat={project.cat}
+          data-img={project.img}
+          data-title={project.title}
+          data-desc={project.desc}
+          role="button"
+          tabindex="0"
+          style="cursor:pointer;"
+        >
+          <div style="position:relative; overflow:hidden;">
+            <img
+              src={`https://images.unsplash.com/${project.img}?w=620&q=82`}
+              alt={project.title}
+              class="portfolio-img"
+              loading="lazy"
+            />
+            <div class="portfolio-overlay">
+              <div>
+                <p style={`font-size:11px; font-weight:700; letter-spacing:0.1em; color:var(--gold-light);
+                           text-transform:uppercase; margin-bottom:6px;
+                           ${isRTL ? "font-family:'Cairo',sans-serif; letter-spacing:0;" : ''}`}>
+                  {t.portfolio.filters[filterCats.indexOf(project.cat)]}
+                </p>
+                <h3 style={`font-size:20px; font-weight:700; color:white; margin-bottom:10px;
+                            ${isRTL ? "font-family:'Amiri',serif;" : "font-family:'Cormorant Garamond',serif;"}`}>
+                  {project.title}
+                </h3>
+                <span style={`display:inline-flex; align-items:center; gap:6px; color:var(--gold-light);
+                              font-size:12px; font-weight:700; letter-spacing:0.05em;
+                              ${isRTL ? "font-family:'Cairo',sans-serif; flex-direction:row-reverse; letter-spacing:0;" : "text-transform:uppercase;"}`}>
+                  {t.portfolio.viewProject}
+                  <i class="fa fa-arrow-right" style={isRTL ? 'transform:scaleX(-1);' : ''}></i>
+                </span>
+              </div>
+            </div>
+          </div>
+          <div style={`padding:24px; ${isRTL ? 'text-align:right;' : ''}`}>
+            <span style={`display:inline-block; padding:3px 12px; border-radius:100px;
+                          font-size:11px; font-weight:700; letter-spacing:0.06em;
+                          background:var(--gold-pale); color:var(--gold);
+                          border:1px solid rgba(201,168,76,0.25); margin-bottom:10px;
+                          ${isRTL ? "font-family:'Cairo',sans-serif; letter-spacing:0; text-transform:none;" : "text-transform:uppercase;"}`}>
+              {t.portfolio.filters[filterCats.indexOf(project.cat)]}
+            </span>
+            <h3 style={`font-size:18px; font-weight:700; color:var(--text); margin-bottom:8px;
+                        ${isRTL ? "font-family:'Amiri',serif;" : "font-family:'Cormorant Garamond',serif;"}`}>
+              {project.title}
+            </h3>
+            <p style={`font-size:13px; color:var(--text-mid); line-height:1.75;
+                       ${isRTL ? "font-family:'Cairo',sans-serif;" : ''}`}>
+              {project.desc}
+            </p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- Modal -->
+<div id="portfolio-modal" class="modal-overlay" role="dialog" aria-modal="true">
+  <div class="modal-content" dir={dir}>
+    <div style="position:relative;">
+      <img id="modal-img" src="" alt=""
+           style="width:100%; height:300px; object-fit:cover;" />
+      <button id="modal-close"
+              style="position:absolute; top:14px; right:14px; width:38px; height:38px;
+                     background:rgba(13,31,53,0.75); border:none; border-radius:50%; color:white;
+                     font-size:20px; cursor:pointer; display:flex; align-items:center;
+                     justify-content:center; backdrop-filter:blur(6px); line-height:1;">
+        ×
+      </button>
+    </div>
+    <div style={`padding:32px; ${isRTL ? 'text-align:right;' : ''}`}>
+      <h3 id="modal-title"
+          style={`font-size:26px; font-weight:700; color:var(--text); margin-bottom:10px;
+                  ${isRTL ? "font-family:'Amiri',serif;" : "font-family:'Cormorant Garamond',serif;"}`}>
+      </h3>
+      <p id="modal-desc"
+         style={`font-size:15px; color:var(--text-mid); line-height:1.8;
+                 ${isRTL ? "font-family:'Cairo',sans-serif;" : ''}`}>
+      </p>
+      <div style="margin-top:24px; padding-top:20px; border-top:1px solid var(--border);
+                  display:flex; gap:16px; flex-wrap:wrap;">
+        {[
+          isRTL ? 'مخطط احترافي' : 'Plans professionnels',
+          isRTL ? 'مطابق للمعايير' : 'Conforme aux normes',
+          isRTL ? 'تسليم في الوقت' : 'Livré dans les délais',
+        ].map(label => (
+          <span style={`display:flex; align-items:center; gap:6px; font-size:13px; color:var(--text-mid);
+                        ${isRTL ? "font-family:'Cairo',sans-serif; flex-direction:row-reverse;" : ''}`}>
+            <i class="fa fa-check-circle" style="color:#22c55e; font-size:14px;"></i>
+            {label}
+          </span>
+        ))}
+      </div>
+    </div>
+  </div>
+</div>

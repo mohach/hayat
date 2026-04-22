@@ -1,0 +1,199 @@
+---
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Portfolio from '../../components/Portfolio.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import { LANGUAGES, TRANSLATIONS } from '../../config/translations';
+const lang = 'fr';
+const t = TRANSLATIONS[lang];
+const { dir } = LANGUAGES[lang];
+---
+
+<Base title="Hayat Plans — Plans de Maison sur Mesure · Khouribga" lang={lang} dir={dir}
+  description="Dessinatrice projeteure à Khouribga. Plans de maison, permis de construire, extensions. Devis gratuit sous 24h.">
+  <Header lang={lang} />
+
+  <!-- ═══ HERO ═══ -->
+  <section id="hero" class="hero-section">
+    <div class="container-custom hero-inner">
+
+      <div class="hero-grid">
+        <!-- Text -->
+        <div class="hero-text-wrapper animate-fade-up">
+          <p class="section-eyebrow" style="color:var(--gold); margin-bottom:18px;">
+            {t.hero.badge}
+          </p>
+          <h1 style="font-family:'Cormorant Garamond',serif;
+                     font-size:clamp(36px,7vw,68px); font-weight:600;
+                     color:white; line-height:1.1; margin-bottom:22px; letter-spacing:-0.02em;">
+            {t.hero.title}<br>
+            <em class="text-gold" style="font-style:italic;">{t.hero.titleAccent}</em>
+          </h1>
+          <p style="font-size:clamp(15px,2vw,17px); color:rgba(255,255,255,0.65);
+                    line-height:1.85; margin-bottom:36px; max-width:480px;">
+            {t.hero.subtitle}
+          </p>
+          <div class="btn-group">
+            <a href="#contact" class="btn-primary">
+              <i class="fa fa-paper-plane" style="font-size:12px;"></i>
+              {t.hero.cta}
+            </a>
+            <a href="#portfolio" class="btn-outline">
+              <i class="fa fa-images" style="font-size:12px;"></i>
+              {t.hero.ctaSecondary}
+            </a>
+          </div>
+          <!-- Stats -->
+          <div class="hero-stats">
+            {[
+              { v: '12+', t: 12, s: '+', l: t.hero.years },
+              { v: '300+', t: 300, s: '+', l: t.hero.projects },
+              { v: '98%', t: 98,  s: '%', l: t.hero.satisfaction },
+            ].map(st => (
+              <div>
+                <div class="hero-stat-num counter-num" data-target={st.t} data-suffix={st.s}>
+                  {st.v}
+                </div>
+                <div class="hero-stat-label">{st.l}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- Image -->
+        <div class="hero-img-wrapper animate-fade-up delay-2">
+          <div class="hero-img-frame">
+            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=780&q=88"
+                 alt="Plans de maison professionnels"
+                 style="width:100%; height:clamp(260px,40vw,520px); object-fit:cover;" />
+          </div>
+          <!-- Floating badges — hidden on small mobile via CSS -->
+          <div class="hero-badge animate-float" style="bottom:-20px; left:-16px;">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div style="width:34px; height:34px; background:linear-gradient(135deg,var(--gold),var(--gold-light));
+                          border-radius:8px; display:flex; align-items:center; justify-content:center;">
+                <i class="fa fa-map-marker-alt" style="color:var(--navy); font-size:13px;"></i>
+              </div>
+              <div>
+                <div style="font-size:13px; font-weight:700; color:var(--text);">Khouribga</div>
+                <div style="font-size:11px; color:var(--text-soft);">Maroc · Béni Mellal</div>
+              </div>
+            </div>
+          </div>
+          <div class="hero-badge animate-float delay-3" style="top:-16px; right:-16px; text-align:center; padding:14px 20px;">
+            <div style="font-family:'Cormorant Garamond',serif; font-size:32px; font-weight:700;
+                        background:linear-gradient(135deg,var(--navy),var(--blue));
+                        -webkit-background-clip:text; -webkit-text-fill-color:transparent; line-height:1;">
+              12+
+            </div>
+            <div style="font-size:10px; color:var(--text-soft); font-weight:600; letter-spacing:0.05em;
+                        text-transform:uppercase; margin-top:2px;">{t.hero.years}</div>
+          </div>
+          <!-- Corner accents -->
+          <div class="hero-corner" style="bottom:16px; right:16px; border-right:2px solid rgba(201,168,76,0.4);
+               border-bottom:2px solid rgba(201,168,76,0.4); border-radius:0 0 8px 0;"></div>
+          <div class="hero-corner" style="top:16px; left:16px; border-left:2px solid rgba(201,168,76,0.4);
+               border-top:2px solid rgba(201,168,76,0.4); border-radius:8px 0 0 0;"></div>
+        </div>
+      </div>
+    </div>
+    <!-- Background orbs -->
+    <div style="position:absolute;top:10%;right:3%;width:300px;height:300px;
+                background:radial-gradient(circle,rgba(26,86,219,0.06),transparent 70%);
+                border-radius:50%;pointer-events:none;z-index:1;"></div>
+  </section>
+
+  <!-- ═══ SERVICES ═══ -->
+  <section id="services" class="section-padding" style="background:var(--cream);">
+    <div class="container-custom">
+      <div class="section-header reveal" style="text-align:center;">
+        <p class="section-eyebrow" style="justify-content:center;">{t.services.title}</p>
+        <h2 class="section-title">{t.services.title}</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle">{t.services.subtitle}</p>
+      </div>
+      <div class="services-grid">
+        {t.services.items.map((svc, i) => (
+          <div class={`service-card reveal delay-${(i % 3) + 1}`}>
+            <span class="service-num">0{i + 1}</span>
+            <div class="service-icon"><i class={`fa ${svc.icon}`}></i></div>
+            <h3 style="font-family:'Cormorant Garamond',serif; font-size:20px; font-weight:600;
+                       color:var(--text); margin-bottom:10px; line-height:1.25;">
+              {svc.title}
+            </h3>
+            <p style="font-size:14px; color:var(--text-mid); line-height:1.8;">{svc.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ PORTFOLIO ═══ -->
+  <Portfolio lang={lang} />
+
+  <!-- ═══ PROCESS ═══ -->
+  <section id="process" class="section-padding" style="background:var(--stone);">
+    <div class="container-custom">
+      <div class="section-header reveal" style="text-align:center;">
+        <p class="section-eyebrow" style="justify-content:center;">{t.process.title}</p>
+        <h2 class="section-title">{t.process.title}</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle">{t.process.subtitle}</p>
+      </div>
+      <div class="process-steps reveal">
+        {t.process.steps.map((step, i) => (
+          <div class="process-step" style="text-align:center; position:relative;">
+            <div class="step-number" style="margin:0 auto 16px;">
+              <i class={`fa ${step.icon}`}></i>
+            </div>
+            <p style="font-size:11px; font-weight:700; color:var(--gold); letter-spacing:0.1em;
+                      text-transform:uppercase; margin-bottom:8px;">
+              Étape {String(i+1).padStart(2,'0')}
+            </p>
+            <h3 style="font-family:'Cormorant Garamond',serif; font-size:17px; font-weight:600;
+                       color:var(--text); margin-bottom:8px;">{step.title}</h3>
+            <p style="font-size:13px; color:var(--text-mid); line-height:1.7;
+                      max-width:160px; margin:0 auto;">{step.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ TESTIMONIALS ═══ -->
+  <section id="testimonials" class="section-padding bg-navy">
+    <div class="container-custom">
+      <div class="section-header reveal" style="text-align:center;">
+        <p class="section-eyebrow" style="color:var(--gold); justify-content:center;">{t.testimonials.title}</p>
+        <h2 class="section-title" style="color:white;">{t.testimonials.title}</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle" style="color:rgba(255,255,255,0.55);">{t.testimonials.subtitle}</p>
+      </div>
+      <div class="testimonial-track">
+        {t.testimonials.items.map((item, i) => (
+          <div class={`testimonial-card reveal delay-${i + 1}`}>
+            <div class="stars">{'★'.repeat(item.rating)}</div>
+            <p style="font-size:15px; color:rgba(255,255,255,0.72); line-height:1.85;
+                      margin-bottom:24px; font-style:italic;">
+              «&nbsp;{item.text}&nbsp;»
+            </p>
+            <div style="display:flex; align-items:center; gap:12px;">
+              <img src={`https://images.unsplash.com/${item.img}?w=80&h=80&fit=crop&q=80`}
+                   alt={item.name}
+                   style="width:44px; height:44px; border-radius:50%; object-fit:cover;
+                          border:2px solid rgba(201,168,76,0.35); flex-shrink:0;" />
+              <div>
+                <div style="font-weight:700; color:white; font-size:14px;">{item.name}</div>
+                <div style="font-size:12px; color:rgba(255,255,255,0.45); margin-top:2px;">{item.role}</div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ContactForm lang={lang} />
+  <Footer lang={lang} />
+</Base>

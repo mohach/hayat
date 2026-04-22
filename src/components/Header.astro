@@ -1,0 +1,175 @@
+---
+import { LANGUAGES, TRANSLATIONS, type Lang } from '../config/translations';
+export interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = TRANSLATIONS[lang];
+const { dir } = LANGUAGES[lang];
+const isRTL = dir === 'rtl';
+---
+
+<header class="header" id="header">
+  <div class="container-custom">
+    {isRTL ? (
+      <div style="position:relative; display:flex; align-items:center; min-height:56px;">
+        <!-- LOGO — absolute RIGHT (immune to dir inheritance) -->
+        <a href={`/${lang}/`} class="logo-link logo-link-rtl" aria-label="حياة بلانز">
+          <img src="/logo-mark.svg" alt="" width="40" height="40" class="logo-img" />
+          <div style="text-align:right; line-height:1.2;">
+            <div class="logo-text-main">حياة بلانز</div>
+            <div class="logo-text-sub">خريبكة • المغرب</div>
+          </div>
+        </a>
+        <!-- NAV — left side desktop only -->
+        <div class="desktop-nav" style="display:flex; align-items:center; gap:20px; margin-right:200px;">
+          <nav style="display:flex; align-items:center; gap:20px;">
+            <a href="#hero"         class="nav-link">{t.nav.home}</a>
+            <a href="#services"     class="nav-link">{t.nav.services}</a>
+            <a href="#portfolio"    class="nav-link">{t.nav.portfolio}</a>
+            <a href="#process"      class="nav-link">{t.nav.process}</a>
+            <a href="#testimonials" class="nav-link">{t.nav.testimonials}</a>
+            <a href="#contact"      class="nav-link">{t.nav.contact}</a>
+          </nav>
+          <div class="lang-switcher">
+            {Object.entries(LANGUAGES).map(([code, info]) => (
+              <a href={`/${code}/`} class={`lang-btn ${code === lang ? 'active' : ''}`}>
+                {info.flag}&nbsp;{code.toUpperCase()}
+              </a>
+            ))}
+          </div>
+        </div>
+        <!-- Hamburger left on mobile -->
+        <button id="hamburger" class="hamburger-btn" aria-label="Menu"
+                style="position:absolute; left:0; top:50%; transform:translateY(-50%);">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+            <path d="M3 6h20M3 13h20M3 20h20" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    ) : (
+      <div style="display:flex; align-items:center; justify-content:space-between; min-height:56px;">
+        <!-- LOGO LEFT -->
+        <a href={`/${lang}/`} class="logo-link" aria-label="Hayat Plans">
+          <img src="/logo-mark.svg" alt="" width="40" height="40" class="logo-img" />
+          <div style="line-height:1.2;">
+            <div class="logo-text-main">Hayat Plans</div>
+            <div class="logo-text-sub">Khouribga · Maroc</div>
+          </div>
+        </a>
+        <!-- NAV RIGHT desktop -->
+        <div class="desktop-nav" style="display:flex; align-items:center; gap:24px;">
+          <nav style="display:flex; align-items:center; gap:20px;">
+            <a href="#hero"         class="nav-link">{t.nav.home}</a>
+            <a href="#services"     class="nav-link">{t.nav.services}</a>
+            <a href="#portfolio"    class="nav-link">{t.nav.portfolio}</a>
+            <a href="#process"      class="nav-link">{t.nav.process}</a>
+            <a href="#testimonials" class="nav-link">{t.nav.testimonials}</a>
+            <a href="#contact"      class="nav-link">{t.nav.contact}</a>
+          </nav>
+          <div class="lang-switcher">
+            {Object.entries(LANGUAGES).map(([code, info]) => (
+              <a href={`/${code}/`} class={`lang-btn ${code === lang ? 'active' : ''}`}>
+                {info.flag}&nbsp;{code.toUpperCase()}
+              </a>
+            ))}
+          </div>
+        </div>
+        <!-- Hamburger right on mobile -->
+        <button id="hamburger" class="hamburger-btn" aria-label="Menu">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+            <path d="M3 6h20M3 13h20M3 20h20" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    )}
+  </div>
+</header>
+
+<!-- MOBILE MENU OVERLAY -->
+<div id="mobile-menu" class="mobile-menu" dir={dir}>
+  <button id="close-menu" class="mobile-menu-close" aria-label="Fermer">×</button>
+
+  <a href={`/${lang}/`} class={`mobile-menu-logo ${isRTL ? 'rtl' : ''}`}>
+    <img src="/logo-mark.svg" alt="" width="44" height="44" style="border-radius:10px;" />
+    <div style={isRTL ? 'text-align:right;' : ''}>
+      <div style={`font-size:20px; font-weight:700; color:white;
+                   font-family:${isRTL ? "'Amiri',serif" : "'Cormorant Garamond',serif"};`}>
+        {isRTL ? 'حياة بلانز' : 'Hayat Plans'}
+      </div>
+      <div style={`font-size:10px; color:rgba(255,255,255,0.4); margin-top:2px;
+                   font-family:${isRTL ? "'Cairo',sans-serif" : "'DM Sans',sans-serif"};`}>
+        {isRTL ? 'خريبكة • المغرب' : 'Khouribga · Maroc'}
+      </div>
+    </div>
+  </a>
+
+  <nav class="mobile-menu-nav">
+    <a href="#hero"         class="mobile-nav-link">{t.nav.home}</a>
+    <a href="#services"     class="mobile-nav-link">{t.nav.services}</a>
+    <a href="#portfolio"    class="mobile-nav-link">{t.nav.portfolio}</a>
+    <a href="#process"      class="mobile-nav-link">{t.nav.process}</a>
+    <a href="#testimonials" class="mobile-nav-link">{t.nav.testimonials}</a>
+    <a href="#contact"      class="mobile-nav-link">{t.nav.contact}</a>
+  </nav>
+
+  <div class="lang-switcher" style="margin-top:32px;">
+    {Object.entries(LANGUAGES).map(([code, info]) => (
+      <a href={`/${code}/`} class={`lang-btn ${code === lang ? 'active' : ''}`}>
+        {info.flag}&nbsp;{code.toUpperCase()}
+      </a>
+    ))}
+  </div>
+</div>
+
+<style>
+  .logo-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+  .logo-link-rtl {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    flex-direction: row-reverse;
+    z-index: 2;
+  }
+  /* Hide text on very small screens, show only logo mark */
+  .logo-img { border-radius: 9px; flex-shrink: 0; }
+  .logo-text-main, .logo-text-sub { display: none; }
+  @media (min-width: 380px) {
+    .logo-text-main { display: block; }
+  }
+  @media (min-width: 500px) {
+    .logo-text-sub { display: block; }
+  }
+
+  .mobile-menu-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    color: white;
+    background: transparent;
+    border: none;
+    font-size: 32px;
+    cursor: pointer;
+    line-height: 1;
+    padding: 4px 8px;
+  }
+  .mobile-menu-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    margin-bottom: 40px;
+  }
+  .mobile-menu-logo.rtl { flex-direction: row-reverse; }
+  .mobile-menu-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+</style>
